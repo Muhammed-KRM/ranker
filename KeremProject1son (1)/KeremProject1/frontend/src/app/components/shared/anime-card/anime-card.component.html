@@ -1,0 +1,9 @@
+<div class="anime-card" (click)="handleClick()">
+  <img [src]="anime.imageUrl" [alt]="anime.title" />
+  <div class="anime-info">
+    <h4>{{ anime.title }}</h4>
+    <span class="rank" *ngIf="showRank">#{{ anime.rankInTier }}</span>
+  </div>
+  <button class="btn-delete" *ngIf="editable" (click)="handleDelete($event)">×</button>
+</div>
+

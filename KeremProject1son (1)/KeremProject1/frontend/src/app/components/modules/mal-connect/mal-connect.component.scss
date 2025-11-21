@@ -1,0 +1,347 @@
+@use '../../../styles/variables' as *;
+@use 'sass:color';
+
+.mal-connect-container {
+  padding: $spacing-xl;
+  max-width: 900px;
+  margin: 0 auto;
+
+  h1 {
+    color: $text-color;
+    margin-bottom: $spacing-xl;
+    font-size: 2rem;
+  }
+}
+
+.status-card {
+  display: flex;
+  align-items: center;
+  gap: $spacing-lg;
+  padding: $spacing-xl;
+  background: $background-card;
+  border-radius: $radius-lg;
+  margin-bottom: $spacing-xl;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+
+  &.success {
+    background: rgba(34, 197, 94, 0.1);
+    border-color: rgba(34, 197, 94, 0.3);
+  }
+
+  .status-icon {
+    font-size: 2.5rem;
+    flex-shrink: 0;
+  }
+
+  .status-info {
+    flex: 1;
+
+    h3 {
+      color: $text-color;
+      margin: 0 0 $spacing-xs 0;
+      font-size: 1.25rem;
+    }
+
+    p {
+      color: $text-secondary;
+      margin: 0;
+    }
+  }
+}
+
+.connection-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: $spacing-lg;
+  margin-bottom: $spacing-xl;
+}
+
+.option-card {
+  padding: $spacing-xl;
+  background: $background-card;
+  border-radius: $radius-lg;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: all $transition-base;
+  position: relative;
+
+  &:hover {
+    border-color: $accent-color;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  }
+
+  &.recommended {
+    border: 2px solid $accent-color;
+    background: color.adjust($background-card, $lightness: 2%);
+
+    &:hover {
+      box-shadow: 0 6px 20px rgba(236, 72, 153, 0.2);
+    }
+  }
+
+  .recommended-badge {
+    position: absolute;
+    top: -12px;
+    right: $spacing-lg;
+    background: linear-gradient(135deg, $accent-color, color.adjust($accent-color, $lightness: -10%));
+    color: white;
+    padding: $spacing-xs $spacing-md;
+    border-radius: $radius-full;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    box-shadow: 0 2px 8px rgba(236, 72, 153, 0.4);
+  }
+
+  h4 {
+    color: $text-color;
+    margin: 0 0 $spacing-sm 0;
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+    gap: $spacing-sm;
+
+    i {
+      color: $accent-color;
+    }
+  }
+
+  p {
+    color: $text-secondary;
+    margin: 0 0 $spacing-md 0;
+    font-size: 0.9rem;
+    line-height: 1.6;
+  }
+
+  .username-instructions {
+    background: rgba(236, 72, 153, 0.1);
+    border: 1px solid rgba(236, 72, 153, 0.3);
+    border-radius: $radius-md;
+    padding: $spacing-md;
+    margin-bottom: $spacing-md;
+
+    .instruction-title {
+      color: $text-color;
+      font-weight: 600;
+      margin-bottom: $spacing-sm;
+      display: flex;
+      align-items: center;
+      gap: $spacing-xs;
+
+      i {
+        color: $accent-color;
+      }
+    }
+
+    ol {
+      margin: 0;
+      padding-left: $spacing-xl;
+      color: $text-secondary;
+      font-size: 0.85rem;
+      line-height: 1.8;
+
+      li {
+        margin-bottom: $spacing-xs;
+      }
+    }
+  }
+
+  .oauth-warning {
+    background: rgba(255, 193, 7, 0.1);
+    border: 1px solid rgba(255, 193, 7, 0.3);
+    border-radius: $radius-md;
+    padding: $spacing-md;
+    margin-bottom: $spacing-md;
+    display: flex;
+    align-items: flex-start;
+    gap: $spacing-sm;
+
+    i {
+      color: #ffc107;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    p {
+      margin: 0;
+      color: $text-secondary;
+      font-size: 0.85rem;
+      line-height: 1.6;
+
+      strong {
+        color: $text-color;
+      }
+    }
+  }
+
+  .btn {
+    width: 100%;
+    padding: $spacing-md $spacing-lg;
+    border: none;
+    border-radius: $radius-md;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 500;
+    transition: all $transition-base;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: $spacing-sm;
+
+    &.btn-primary {
+      background: linear-gradient(135deg, $accent-color, color.adjust($accent-color, $lightness: -10%));
+      color: white;
+
+      &:hover:not(:disabled) {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(124, 58, 237, 0.3);
+      }
+    }
+
+    &.btn-outline-primary {
+      background: transparent;
+      border: 2px solid $accent-color;
+      color: $accent-color;
+
+      &:hover:not(:disabled) {
+        background: $accent-color;
+        color: white;
+        transform: translateY(-2px);
+      }
+    }
+
+    &.btn-outline-secondary {
+      background: transparent;
+      border: 2px solid rgba(255, 255, 255, 0.2);
+      color: $text-secondary;
+
+      &:hover:not(:disabled) {
+        border-color: rgba(255, 255, 255, 0.4);
+        background: rgba(255, 255, 255, 0.05);
+      }
+    }
+
+    &.btn-danger {
+      background: #dc3545;
+      color: white;
+
+      &:hover:not(:disabled) {
+        background: color.adjust(#dc3545, $lightness: -10%);
+      }
+    }
+
+    &:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+  }
+}
+
+.username-form {
+  margin-top: $spacing-md;
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-md;
+
+  .form-control {
+    width: 100%;
+    padding: $spacing-md $spacing-lg;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    border-radius: $radius-md;
+    background: $background-dark;
+    color: $text-color;
+    font-size: 1rem;
+    font-weight: 500;
+    transition: all $transition-base;
+
+    &::placeholder {
+      color: $text-muted;
+    }
+
+    &:focus {
+      outline: none;
+      border-color: $accent-color;
+      background: color.adjust($background-dark, $lightness: 3%);
+      box-shadow: 0 0 0 3px rgba(236, 72, 153, 0.1);
+    }
+
+    &:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+  }
+
+  .btn {
+    width: 100%;
+  }
+
+  // Responsive: tablet ve üstü için yan yana
+  @media (min-width: $breakpoint-md) {
+    flex-direction: row;
+
+    .form-control {
+      flex: 1;
+    }
+
+    .btn {
+      width: auto;
+      min-width: 150px;
+    }
+  }
+}
+
+.instructions {
+  margin-top: $spacing-2xl;
+  padding: $spacing-xl;
+  background: $background-card;
+  border-radius: $radius-lg;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+
+  h2 {
+    color: $text-color;
+    margin: 0 0 $spacing-lg 0;
+    font-size: 1.5rem;
+  }
+}
+
+.method-info {
+  display: grid;
+  gap: $spacing-lg;
+}
+
+.method-item {
+  h4 {
+    color: $text-color;
+    margin: 0 0 $spacing-md 0;
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+    gap: $spacing-sm;
+
+    i {
+      color: $accent-color;
+    }
+  }
+
+  p {
+    color: $text-secondary;
+    margin: $spacing-sm 0 0 0;
+    line-height: 1.6;
+  }
+
+  ol {
+    margin: $spacing-md 0 0 0;
+    padding-left: $spacing-xl;
+    color: $text-secondary;
+    line-height: 2;
+
+    li {
+      margin-bottom: $spacing-xs;
+
+      strong {
+        color: $text-color;
+      }
+    }
+  }
+}
+

@@ -1,0 +1,97 @@
+<div class="search-container">
+  <div class="search-header">
+    <h1>Anime Ara</h1>
+    <p class="subtitle">MyAnimeList'ten binlerce anime arasından arama yapın</p>
+  </div>
+
+  <div class="search-form">
+    <div class="form-group">
+      <div class="search-input-wrapper">
+        <i class="bi bi-search search-icon"></i>
+        <input 
+          type="text" 
+          [(ngModel)]="query" 
+          (keyup.enter)="search()"
+          placeholder="Anime adı ara..." 
+          class="search-input" 
+        />
+      </div>
+      <button class="btn btn-primary" (click)="search()" [disabled]="loading">
+        <i class="bi bi-search"></i>
+        <span>Ara</span>
+      </button>
+    </div>
+
+    <div class="filters">
+      <div class="filter-item">
+        <label><i class="bi bi-tags"></i> Kategori</label>
+        <select [(ngModel)]="genre" class="form-control">
+          <option value="">Tüm Kategoriler</option>
+          <option *ngFor="let g of genres" [value]="g">{{ g }}</option>
+        </select>
+      </div>
+      <div class="filter-item">
+        <label><i class="bi bi-calendar"></i> Yıl</label>
+        <input type="number" [(ngModel)]="year" placeholder="Örn: 2020" class="form-control" />
+      </div>
+      <div class="filter-item">
+        <label><i class="bi bi-star"></i> Min Puan</label>
+        <input type="number" [(ngModel)]="minScore" placeholder="Örn: 7.0" min="0" max="10" step="0.1" class="form-control" />
+      </div>
+      <div class="filter-item">
+        <label><i class="bi bi-star-fill"></i> Max Puan</label>
+        <input type="number" [(ngModel)]="maxScore" placeholder="Örn: 9.0" min="0" max="10" step="0.1" class="form-control" />
+      </div>
+    </div>
+  </div>
+
+  <div class="results-section" *ngIf="results.length > 0 || loading">
+    <div class="results-header" *ngIf="results.length > 0">
+      <h2>{{ results.length }} Sonuç Bulundu</h2>
+    </div>
+    
+    <div class="results" *ngIf="results.length > 0">
+      <div class="result-item" *ngFor="let result of results">
+        <div class="result-image">
+          <img [src]="result.imageUrl || 'https://via.placeholder.com/150x210/2a2a2a/808080?text=No+Image'" [alt]="result.title" />
+          <div class="score-badge" *ngIf="result.score">
+            <i class="bi bi-star-fill"></i>
+            {{ result.score }}
+          </div>
+        </div>
+        <div class="result-info">
+          <h3>{{ result.title }}</h3>
+          <div class="result-meta">
+            <span *ngIf="result.year" class="meta-item">
+              <i class="bi bi-calendar"></i> {{ result.year }}
+            </span>
+            <span *ngIf="result.genres && result.genres.length > 0" class="meta-item">
+              <i class="bi bi-tags"></i> {{ result.genres.slice(0, 3).join(', ') }}
+            </span>
+          </div>
+          <p class="result-synopsis" *ngIf="result.synopsis">
+            {{ (result.synopsis.length > 150 ? result.synopsis.substring(0, 150) + '...' : result.synopsis) }}
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div *ngIf="loading" class="loading-state">
+      <div class="spinner"></div>
+      <p>Aranıyor...</p>
+    </div>
+  </div>
+
+  <div class="empty-state" *ngIf="!loading && results.length === 0 && query">
+    <i class="bi bi-search"></i>
+    <h3>Sonuç bulunamadı</h3>
+    <p>Arama kriterlerinizi değiştirerek tekrar deneyin</p>
+  </div>
+
+  <div class="welcome-state" *ngIf="!loading && results.length === 0 && !query">
+    <i class="bi bi-search-heart"></i>
+    <h3>Anime Arama</h3>
+    <p>Yukarıdaki arama kutusuna anime adı yazarak arama yapabilirsiniz</p>
+  </div>
+</div>
+

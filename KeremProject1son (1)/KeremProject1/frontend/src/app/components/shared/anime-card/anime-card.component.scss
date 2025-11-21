@@ -1,0 +1,69 @@
+@use 'src/app/styles/variables' as *;
+
+.anime-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: $background-card;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: $radius-lg;
+  padding: $spacing-md;
+  cursor: pointer;
+  transition: all $transition-base ease;
+  color: $text-color;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: $shadow-lg;
+    border-color: rgba($primary-color, 0.3);
+  }
+}
+
+.anime-card img {
+  width: 100px;
+  height: 140px;
+  object-fit: cover;
+  border-radius: $radius-md;
+  margin-bottom: $spacing-sm;
+}
+
+.anime-info {
+  text-align: center;
+  color: $text-color;
+
+  h4 {
+    margin: 0;
+    font-size: 0.875rem;
+    color: $text-color;
+  }
+}
+
+.rank {
+  display: block;
+  font-weight: bold;
+  color: $primary-color;
+  margin-top: $spacing-xs;
+}
+
+.btn-delete {
+  position: absolute;
+  top: $spacing-sm;
+  right: $spacing-sm;
+  background: #dc3545;
+  color: $text-color;
+  border: none;
+  border-radius: 50%;
+  width: 24px;
+  height: 24px;
+  cursor: pointer;
+  font-size: 1.2rem;
+  line-height: 1;
+  transition: all $transition-base ease;
+
+  &:hover {
+    background: #c82333;
+    transform: scale(1.1);
+  }
+}
+

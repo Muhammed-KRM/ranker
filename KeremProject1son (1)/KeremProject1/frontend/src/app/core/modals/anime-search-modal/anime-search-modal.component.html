@@ -1,0 +1,46 @@
+<div class="modal-overlay" *ngIf="showModal" (click)="close()">
+  <div class="modal-content" (click)="$event.stopPropagation()">
+    <div class="modal-header">
+      <h2>Anime Ara</h2>
+      <button class="btn-close" (click)="close()">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="search-form">
+        <input type="text" [(ngModel)]="searchQuery" placeholder="Anime adı..." 
+               (keyup.enter)="search()" class="search-input" />
+        <button class="btn btn-primary" (click)="search()" [disabled]="loading">
+          Ara
+        </button>
+      </div>
+
+      <div class="results" *ngIf="results.length > 0">
+        <div class="result-item" *ngFor="let result of results">
+          <img [src]="result.imageUrl" [alt]="result.title" class="anime-thumbnail" />
+          <div class="result-info">
+            <h4>{{ result.title }}</h4>
+            <div class="result-meta">
+              <span *ngIf="result.year" class="badge">{{ result.year }}</span>
+              <span *ngIf="result.score" class="score">⭐ {{ result.score }}</span>
+            </div>
+            <p *ngIf="result.genres && result.genres.length > 0" class="genres">
+              {{ result.genres.join(', ') }}
+            </p>
+          </div>
+          <button class="btn btn-primary btn-add" (click)="checkAndAdd(result)">
+            <i class="bi bi-plus-circle"></i> Ekle
+          </button>
+        </div>
+      </div>
+
+      <div *ngIf="!loading && results.length === 0 && searchQuery" class="no-results">
+        <p>Sonuç bulunamadı. Farklı bir anahtar kelime deneyin.</p>
+      </div>
+
+      <div *ngIf="loading" class="loading">
+        <div class="spinner"></div>
+        <p>Aranıyor...</p>
+      </div>
+    </div>
+  </div>
+</div>
+

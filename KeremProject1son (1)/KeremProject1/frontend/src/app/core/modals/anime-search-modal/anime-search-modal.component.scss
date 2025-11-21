@@ -1,0 +1,231 @@
+@use '../../../styles/variables' as *;
+
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  backdrop-filter: blur(4px);
+}
+
+.modal-content {
+  background: $background-card;
+  border-radius: $radius-lg;
+  padding: $spacing-xl;
+  max-width: 900px;
+  width: 90%;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: $shadow-xl;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: $spacing-lg;
+
+  h2 {
+    color: $text-color;
+    margin: 0;
+  }
+}
+
+.btn-close {
+  background: none;
+  border: none;
+  font-size: 2rem;
+  cursor: pointer;
+  color: $text-muted;
+  transition: color $transition-base;
+
+  &:hover {
+    color: $text-color;
+  }
+}
+
+.search-form {
+  display: flex;
+  gap: $spacing-md;
+  margin-bottom: $spacing-xl;
+}
+
+.search-input {
+  flex: 1;
+  padding: $spacing-md $spacing-lg;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  border-radius: $radius-md;
+  background: $background-dark;
+  color: $text-color;
+  font-size: 1rem;
+  transition: all $transition-base;
+
+  &::placeholder {
+    color: $text-muted;
+  }
+
+  &:focus {
+    outline: none;
+    border-color: $accent-color;
+    box-shadow: 0 0 0 3px rgba(236, 72, 153, 0.1);
+  }
+}
+
+.results {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-md;
+  max-height: 500px;
+  overflow-y: auto;
+  padding-right: $spacing-sm;
+
+  &::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: $background-dark;
+    border-radius: $radius-sm;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: $background-hover;
+    border-radius: $radius-sm;
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.3);
+    }
+  }
+}
+
+.result-item {
+  display: flex;
+  gap: $spacing-md;
+  align-items: center;
+  padding: $spacing-md;
+  background: $background-dark;
+  border-radius: $radius-md;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: all $transition-base;
+
+  &:hover {
+    border-color: $accent-color;
+    transform: translateX(4px);
+  }
+
+  .anime-thumbnail {
+    width: 60px;
+    height: 85px;
+    object-fit: cover;
+    border-radius: $radius-sm;
+    flex-shrink: 0;
+  }
+
+  .result-info {
+    flex: 1;
+
+    h4 {
+      color: $text-color;
+      margin: 0 0 $spacing-xs 0;
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .result-meta {
+      display: flex;
+      align-items: center;
+      gap: $spacing-sm;
+      margin-bottom: $spacing-xs;
+
+      .badge {
+        background: rgba(236, 72, 153, 0.2);
+        color: $accent-color;
+        padding: $spacing-xxs $spacing-sm;
+        border-radius: $radius-sm;
+        font-size: 0.75rem;
+        font-weight: 600;
+      }
+
+      .score {
+        color: $text-secondary;
+        font-size: 0.85rem;
+      }
+    }
+
+    .genres {
+      color: $text-muted;
+      font-size: 0.8rem;
+      margin: 0;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+  }
+
+  .btn-add {
+    flex-shrink: 0;
+  }
+}
+
+.btn {
+  padding: $spacing-sm $spacing-lg;
+  border: none;
+  border-radius: $radius-md;
+  cursor: pointer;
+  font-size: 0.95rem;
+  font-weight: 500;
+  transition: all $transition-base;
+  display: flex;
+  align-items: center;
+  gap: $spacing-xs;
+
+  &.btn-primary {
+    background: linear-gradient(135deg, $accent-color, rgba(236, 72, 153, 0.8));
+    color: white;
+
+    &:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(236, 72, 153, 0.3);
+    }
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+.no-results {
+  text-align: center;
+  padding: $spacing-2xl;
+  color: $text-muted;
+}
+
+.loading {
+  text-align: center;
+  padding: $spacing-2xl;
+  color: $text-secondary;
+
+  .spinner {
+    width: 40px;
+    height: 40px;
+    border: 4px solid rgba(255, 255, 255, 0.1);
+    border-top-color: $accent-color;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin: 0 auto $spacing-md auto;
+  }
+
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+}
+

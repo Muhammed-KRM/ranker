@@ -1,0 +1,103 @@
+<div class="mal-connect-container">
+  <h1>MyAnimeList Bağlantısı</h1>
+
+  <div class="connection-status" *ngIf="isConnected">
+    <div class="status-card success">
+      <div class="status-icon">✅</div>
+      <div class="status-info">
+        <h3>MAL Hesabınız Bağlı</h3>
+        <p>Kullanıcı adı: <strong>{{ malUsername }}</strong></p>
+      </div>
+      <button class="btn btn-danger" (click)="disconnectMAL()">
+        <i class="bi bi-unlink"></i> Bağlantıyı Kes
+      </button>
+    </div>
+  </div>
+
+  <div class="connection-status" *ngIf="!isConnected">
+    <div class="status-card">
+      <div class="status-icon">🔗</div>
+      <div class="status-info">
+        <h3>MAL Hesabınız Bağlı Değil</h3>
+        <p>MAL listenizi senkronize etmek için hesabınızı bağlayın</p>
+      </div>
+    </div>
+
+    <div class="connection-options">
+      <div class="option-card">
+        <h4>OAuth ile Bağlan</h4>
+        <p>MAL kullanıcı adı ve şifresine sahipseniz bu yöntemi kullanın.</p>
+        <div class="oauth-warning">
+          <i class="bi bi-exclamation-triangle"></i>
+          <p><strong>Not:</strong> MAL'in OAuth sayfası Google ile giriş desteği sunmuyor. Google hesabıyla giriş yapıyorsanız "Kullanıcı Adı ile Bağlan" yöntemini kullanın.</p>
+        </div>
+        <button class="btn btn-outline-secondary" (click)="connectMAL()" [disabled]="loading">
+          <i class="bi bi-shield-check"></i> {{ loading ? 'Yükleniyor...' : 'OAuth ile Bağlan' }}
+        </button>
+      </div>
+
+      <div class="option-card recommended">
+        <div class="recommended-badge">ÖNERİLEN</div>
+        <h4>Kullanıcı Adı ile Bağlan</h4>
+        <p><strong>Google hesabıyla giriş yapıyorsanız bu yöntemi kullanın!</strong></p>
+        <p>MyAnimeList kullanıcı adınızı girerek bağlanın. OAuth Google girişi desteklemediği için bu yöntem önerilir.</p>
+        <div class="username-instructions">
+          <p class="instruction-title"><i class="bi bi-info-circle"></i> Nasıl Yapılır:</p>
+          <ol>
+            <li>MyAnimeList'te profilinize gidin</li>
+            <li>URL'den veya profil sayfasından kullanıcı adınızı kopyalayın</li>
+            <li>Aşağıdaki kutuya yapıştırın ve "Bağlan" butonuna tıklayın</li>
+          </ol>
+        </div>
+        <button class="btn btn-outline-primary" (click)="showUsernameForm = !showUsernameForm">
+          <i class="bi bi-person"></i> {{ showUsernameForm ? 'Formu Gizle' : 'Kullanıcı Adı ile Bağlan' }}
+        </button>
+        <div class="username-form" *ngIf="showUsernameForm">
+          <input 
+            type="text" 
+            [(ngModel)]="usernameInput" 
+            placeholder="Örn: Mamito_Aga"
+            class="form-control"
+            [disabled]="connectingViaUsername"
+            (keyup.enter)="connectViaUsername()"
+          />
+          <button 
+            class="btn btn-primary" 
+            (click)="connectViaUsername()"
+            [disabled]="connectingViaUsername || !usernameInput.trim()"
+          >
+            <i class="bi bi-check-circle"></i> {{ connectingViaUsername ? 'Bağlanıyor...' : 'Bağlan' }}
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="instructions">
+    <h2>Bağlantı Yöntemleri</h2>
+    <div class="method-info">
+      <div class="method-item">
+        <h4><i class="bi bi-shield-check"></i> OAuth ile Bağlanma</h4>
+        <ol>
+          <li>"OAuth ile Bağlan" butonuna tıklayın</li>
+          <li>Açılan popup pencerede MyAnimeList giriş sayfası görünecek</li>
+          <li><strong>Google ile giriş için:</strong>
+            <ul style="margin-top: 0.5rem; padding-left: 1.5rem;">
+              <li>Popup içinde "Sign in with Google" veya "Google ile Giriş" butonunu arayın</li>
+              <li>Eğer görünmüyorsa, sayfayı aşağı kaydırın</li>
+              <li>Alternatif olarak, "Sign up" (Kayıt Ol) linkine tıklayıp oradan Google ile giriş yapabilirsiniz</li>
+              <li>MyAnimeList'in ana sayfasına gidip oradan Google ile giriş yapıp tekrar buraya dönebilirsiniz</li>
+            </ul>
+          </li>
+          <li>Google hesabınızla giriş yaptıktan sonra izin verin</li>
+          <li>Popup otomatik olarak kapanacak ve bağlantı tamamlanacak</li>
+        </ol>
+      </div>
+      <div class="method-item">
+        <h4><i class="bi bi-person"></i> Kullanıcı Adı ile Bağlanma</h4>
+        <p>Bu özellik yakında eklenecek. Şimdilik OAuth yöntemini kullanın.</p>
+      </div>
+    </div>
+  </div>
+</div>
+

@@ -1,0 +1,133 @@
+<div class="discover-container">
+  <div class="discover-header">
+    <h1>Keşfet</h1>
+    <p class="subtitle">Public listeleri keşfedin ve ilham alın</p>
+  </div>
+
+  <!-- Filtreler -->
+  <div class="filters-section">
+    <div class="search-bar">
+      <input type="text" [(ngModel)]="searchQuery" 
+             (keyup.enter)="onSearch()" 
+             placeholder="Liste veya kullanıcı ara..." 
+             class="search-input" />
+      <button class="btn btn-primary" (click)="onSearch()">
+        <i class="bi bi-search"></i> Ara
+      </button>
+    </div>
+
+    <div class="filters">
+      <div class="filter-group">
+        <label>Mod:</label>
+        <select [(ngModel)]="selectedMode" (change)="onFilterChange()" class="filter-select">
+          <option value="all">Tümü</option>
+          <option value="Ranked">Ranked</option>
+          <option value="Tiered">Tiered</option>
+          <option value="Fusion">Fusion</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label>Sırala:</label>
+        <select [(ngModel)]="sortBy" (change)="applyFilters()" class="filter-select">
+          <option value="trending">Trending</option>
+          <option value="likes">En Çok Beğenilen</option>
+          <option value="views">En Çok Görüntülenen</option>
+          <option value="date">En Yeni</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <!-- Trending Section -->
+  <div class="trending-section" *ngIf="trendingLists.length > 0">
+    <h2>🔥 Trending Listeler</h2>
+    <div class="lists-grid">
+      <div class="list-card" *ngFor="let list of trendingLists" [routerLink]="['/list/view', list.id]">
+        <!-- Liste Görseli -->
+        <div class="list-card-image" *ngIf="list.listImageLink">
+          <img 
+            [src]="getListImageUrl(list.listImageLink)" 
+            [alt]="list.title"
+            (error)="onImageError($event)"
+          />
+        </div>
+        <div class="list-card-image placeholder" *ngIf="!list.listImageLink">
+          <i class="bi bi-image"></i>
+          <span>Görsel Yok</span>
+        </div>
+        
+        <div class="list-card-content">
+          <div class="list-header">
+            <h3>{{ list.title }}</h3>
+            <span class="badge trending-badge">Trending</span>
+          </div>
+          <p class="author">{{ '@' + list.authorUsername }}</p>
+          <div class="stats">
+            <span><i class="bi bi-heart"></i> {{ list.likeCount }}</span>
+            <span><i class="bi bi-eye"></i> {{ list.viewCount }}</span>
+            <span><i class="bi bi-chat"></i> {{ list.commentCount || 0 }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Public Lists Section -->
+  <div class="public-lists-section">
+    <h2>Public Listeler</h2>
+    <div class="lists-grid" *ngIf="filteredPublicLists.length > 0; else noLists">
+      <div class="list-card" *ngFor="let list of filteredPublicLists" [routerLink]="['/list/view', list.id]">
+        <!-- Liste Görseli -->
+        <div class="list-card-image" *ngIf="list.listImageLink">
+          <img 
+            [src]="getListImageUrl(list.listImageLink)" 
+            [alt]="list.title"
+            (error)="onImageError($event)"
+          />
+        </div>
+        <div class="list-card-image placeholder" *ngIf="!list.listImageLink">
+          <i class="bi bi-image"></i>
+          <span>Görsel Yok</span>
+        </div>
+        
+        <div class="list-card-content">
+          <div class="list-header">
+            <h3>{{ list.title }}</h3>
+            <span class="badge mode-badge" [class.ranked]="list.mode === 'Ranked'"
+                  [class.tiered]="list.mode === 'Tiered'"
+                  [class.fusion]="list.mode === 'Fusion'">
+              {{ list.mode }}
+            </span>
+          </div>
+          <p class="author">{{ '@' + list.authorUsername }}</p>
+          <div class="stats">
+            <span><i class="bi bi-heart"></i> {{ list.likeCount }}</span>
+            <span><i class="bi bi-eye"></i> {{ list.viewCount }}</span>
+          </div>
+          <small class="date">{{ list.createdAt | date:'short' }}</small>
+        </div>
+      </div>
+    </div>
+    <ng-template #noLists>
+      <div class="empty-state">
+        <p>Henüz public liste yok.</p>
+      </div>
+    </ng-template>
+
+    <!-- Pagination -->
+    <div class="pagination" *ngIf="totalPages > 1">
+      <button class="btn btn-outline" (click)="prevPage()" [disabled]="page === 1">
+        <i class="bi bi-chevron-left"></i> Önceki
+      </button>
+      <span class="page-info">Sayfa {{ page }} / {{ totalPages }}</span>
+      <button class="btn btn-outline" (click)="nextPage()" [disabled]="page === totalPages">
+        Sonraki <i class="bi bi-chevron-right"></i>
+      </button>
+    </div>
+  </div>
+
+  <div *ngIf="loading" class="loading">
+    <p>Yükleniyor...</p>
+  </div>
+</div>

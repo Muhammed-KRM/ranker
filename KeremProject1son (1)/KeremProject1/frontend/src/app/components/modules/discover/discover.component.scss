@@ -1,0 +1,327 @@
+@use 'sass:color';
+@use 'src/app/styles/variables' as *;
+
+.discover-container {
+  padding: $spacing-xl 0 $spacing-3xl;
+  max-width: 1400px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-2xl;
+}
+
+.discover-header {
+  text-align: center;
+
+  h1 {
+    font-size: 2.5rem;
+    margin-bottom: $spacing-sm;
+    color: $text-color;
+    font-weight: 700;
+  }
+
+  .subtitle {
+    color: $text-secondary;
+    font-size: 1.1rem;
+  }
+}
+
+.filters-section {
+  background-color: $background-card;
+  border-radius: $radius-lg;
+  border: 1px solid rgba(255,255,255,0.05);
+  box-shadow: $shadow-md;
+  padding: $spacing-lg $spacing-xl;
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-lg;
+
+  .search-bar {
+    display: flex;
+    gap: $spacing-md;
+
+    .search-input {
+      flex: 1;
+      padding: $spacing-md;
+      border-radius: $radius-md;
+      border: 1px solid rgba(255,255,255,0.08);
+      background: rgba(255,255,255,0.05);
+      color: $text-color;
+
+      &:focus {
+        border-color: rgba($primary-color, 0.6);
+        outline: none;
+      }
+    }
+
+    .btn {
+      padding: 0.75rem 1.5rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border-radius: $radius-md;
+      background: linear-gradient(135deg, $accent-color, color.adjust($accent-color, $lightness: -10%));
+      color: $text-color;
+      border: none;
+      font-weight: 600;
+      transition: all $transition-base ease;
+
+      &:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba($accent-color, 0.4);
+      }
+    }
+  }
+
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $spacing-xl;
+
+    .filter-group {
+      display: flex;
+      align-items: center;
+      gap: $spacing-sm;
+      color: $text-secondary;
+
+      label {
+        font-weight: 600;
+      }
+
+      .filter-select {
+        min-width: 160px;
+        padding: $spacing-sm $spacing-md;
+        border-radius: $radius-md;
+        border: 1px solid rgba(255,255,255,0.08);
+        background: rgba(255,255,255,0.05);
+        color: $text-color;
+        cursor: pointer;
+      }
+    }
+  }
+}
+
+.trending-section,
+.public-lists-section {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-lg;
+
+  h2 {
+    font-size: 1.8rem;
+    display: flex;
+    align-items: center;
+    gap: $spacing-sm;
+    color: $accent-color;
+    font-weight: 700;
+    margin-bottom: $spacing-md;
+
+    &::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, rgba($accent-color, 0.3), transparent);
+    }
+  }
+}
+
+.lists-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: $spacing-lg;
+}
+
+.list-card {
+  background-color: $background-card;
+  border: 1px solid rgba(255,255,255,0.05);
+  border-radius: $radius-xl;
+  padding: 0;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  box-shadow: $shadow-md;
+
+  &:hover {
+    transform: translateY(-6px);
+    box-shadow: $shadow-lg;
+    border-color: rgba($primary-color, 0.6);
+  }
+
+  .list-card-image {
+    width: 100%;
+    height: 200px;
+    overflow: hidden;
+    background: $background-dark;
+    position: relative;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    &.placeholder {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: $text-muted;
+      background: rgba(255, 255, 255, 0.03);
+
+      i {
+        font-size: 3rem;
+        margin-bottom: $spacing-sm;
+        opacity: 0.5;
+      }
+
+      span {
+        font-size: 0.9rem;
+        opacity: 0.7;
+      }
+    }
+  }
+
+  .list-card-content {
+    padding: $spacing-xl;
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-md;
+  }
+
+  .list-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: $spacing-sm;
+
+    h3 {
+      margin: 0;
+      font-size: 1.2rem;
+      flex: 1;
+      color: $accent-color;
+      font-weight: 600;
+    }
+
+    .badge {
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      background: rgba(255,255,255,0.08);
+    }
+
+    .trending-badge {
+      background: linear-gradient(135deg, #f43b47 0%, #453a94 100%);
+      color: #fff;
+      box-shadow: 0 8px 16px rgba(244, 59, 71, 0.35);
+    }
+
+    .mode-badge {
+      &.ranked {
+        background: rgba($primary-color, 0.2);
+        color: $primary-color;
+      }
+      &.tiered {
+        background: rgba($secondary-color, 0.2);
+        color: $secondary-color;
+      }
+      &.fusion {
+        background: rgba($accent-color, 0.2);
+        color: $accent-color;
+      }
+    }
+  }
+
+  .author {
+    margin: 0;
+    color: $text-muted;
+  }
+
+  .stats {
+    display: flex;
+    gap: $spacing-md;
+    color: $text-secondary;
+    font-size: 0.9rem;
+
+    span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+  }
+
+  .date {
+    color: $text-muted;
+    font-size: 0.8rem;
+  }
+}
+
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: $spacing-md;
+  margin-top: $spacing-xl;
+
+  .btn {
+    padding: 0.6rem 1.4rem;
+    border-radius: 999px;
+    border: 1px solid rgba($accent-color, 0.3);
+    background: rgba($accent-color, 0.1);
+    color: $accent-color;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-weight: 600;
+
+    &:hover:not(:disabled) {
+      background: rgba($accent-color, 0.2);
+      border-color: rgba($accent-color, 0.5);
+      color: $text-color;
+    }
+
+    &:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+  }
+
+  .page-info {
+    color: $text-secondary;
+    font-weight: 600;
+  }
+}
+
+.empty-state {
+  padding: $spacing-xl;
+  background: rgba(255,255,255,0.04);
+  border: 1px dashed rgba(255,255,255,0.15);
+  border-radius: $radius-lg;
+  text-align: center;
+  color: $text-muted;
+}
+
+.loading {
+  text-align: center;
+  padding: $spacing-xl;
+  color: $text-secondary;
+}
+
+@media (max-width: $breakpoint-md) {
+  .discover-container {
+    padding: $spacing-lg;
+  }
+
+  .filters-section .search-bar {
+    flex-direction: column;
+
+    .btn {
+      width: 100%;
+      justify-content: center;
+    }
+  }
+}

@@ -1,0 +1,38 @@
+<div class="generate-container">
+  <h1>Otomatik Liste Oluştur</h1>
+  
+  <div class="options-grid">
+    <div class="option-card">
+      <h2>Puana Göre Liste</h2>
+      <p>Tüm izlediğiniz animeler puana göre 1,2,3 şeklinde sıralanır</p>
+      <button type="button" class="btn btn-primary" (click)="generateByScore()" [disabled]="loading">
+        Oluştur
+      </button>
+    </div>
+
+    <div class="option-card">
+      <h2>Yıla Göre Liste</h2>
+      <p>Animeler çıkış yıllarına göre kategorilere ayrılır</p>
+      <button type="button" class="btn btn-primary" (click)="generateByYear()" [disabled]="loading">
+        Oluştur
+      </button>
+    </div>
+
+    <div class="option-card">
+      <h2>Kategoriye Göre Liste</h2>
+      <p>Seçtiğiniz kategorideki animeler puana göre tier'lara ayrılır</p>
+      <select [(ngModel)]="selectedGenre" class="form-select">
+        <option value="">Kategori Seçin</option>
+        <option *ngFor="let genre of genres" [value]="genre">{{ genre }}</option>
+      </select>
+      <button type="button" class="btn btn-primary" (click)="generateByGenre()" [disabled]="loading || !selectedGenre">
+        Oluştur
+      </button>
+    </div>
+  </div>
+
+  <div *ngIf="loading" class="loading">
+    <p>Liste oluşturuluyor...</p>
+  </div>
+</div>
+

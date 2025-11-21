@@ -1,0 +1,56 @@
+<div class="templates-container">
+  <div class="templates-header">
+    <h1>Şablonlar</h1>
+    <p class="subtitle">Hazır şablonları kullanarak hızlıca liste oluşturun</p>
+  </div>
+
+  <div *ngIf="loading" class="loading-state">
+    <div class="spinner"></div>
+    <p>Şablonlar yükleniyor...</p>
+  </div>
+
+  <div *ngIf="!loading && templates.length === 0" class="empty-state">
+    <i class="bi bi-file-earmark-text"></i>
+    <h2>Henüz şablon yok</h2>
+    <p>İlk şablonu oluşturmak için bir listeyi şablona dönüştürebilirsiniz.</p>
+  </div>
+
+  <div class="templates-grid" *ngIf="!loading && templates.length > 0">
+    <div class="template-card" *ngFor="let template of templates">
+      <div class="template-header">
+        <div class="template-icon">
+          <i class="bi bi-file-earmark-text"></i>
+        </div>
+        <div class="template-info">
+          <h3 class="template-title">{{ template.title }}</h3>
+          <span class="template-mode" [class]="'mode-' + template.mode.toLowerCase()">
+            {{ template.mode }}
+          </span>
+        </div>
+      </div>
+
+      <div class="template-meta">
+        <div class="meta-item">
+          <i class="bi bi-person"></i>
+          <span>{{ template.authorUsername }}</span>
+        </div>
+        <div class="meta-item">
+          <i class="bi bi-heart"></i>
+          <span>{{ template.useCount }} kullanım</span>
+        </div>
+        <div class="meta-item">
+          <i class="bi bi-calendar"></i>
+          <span>{{ template.createdAt | date:'short' }}</span>
+        </div>
+      </div>
+
+      <div class="template-actions">
+        <button class="btn btn-primary" (click)="useTemplate(template.id)">
+          <i class="bi bi-plus-circle"></i>
+          Kullan
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
